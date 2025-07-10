@@ -1,0 +1,8 @@
+Language: Cpp
+IndentWidth: 4
+IndentAccessModifiers: true
+AllowShortBlocksOnASingleLine: Never
+AllowShortFunctionsOnASingleLine: None
+IndentCaseLabels: true
+IndentCaseBlocks: true
+
