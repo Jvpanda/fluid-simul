@@ -42,7 +42,9 @@ set(PROJECT_SOURCES
     src/rendering/CircleRenderer.h
     src/rendering/CircleRenderer.cpp
     src/rendering/ImGuiWindows.cpp
-    src/rendering/ImGuiWindows.h)
+    src/rendering/ImGuiWindows.h
+    src/CollisionGrid.h
+    src/CollisionGrid.cpp)
 
 add_executable(execBinary ${PROJECT_SOURCES} ${IMGUI_SOURCES})
 

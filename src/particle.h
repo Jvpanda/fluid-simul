@@ -11,18 +11,17 @@ class ParticleData {
         bool start = false;
         bool frameByFrame = false;
         int particleCount = 400;
-        float circleSize = 0.01f;
+        float circleSize = 0.02f;
         int circleResolution = 10;
         float particleSpacingMultiplier = 1.0f;
 
-        float gravity = -9.8f;
-        // float gravity = -5.8f;
-        float collisionDampening = 0.95f;
+        float gravity = -1.0f;
+        float collisionDampening = 0.1f;
         const float mass = 1.0f;
-        float smoothingRadius = 2.7f;
+        float smoothingRadius = 0.04f;
 
         float targetDensity = 1.0f;
-        float pressureMultiplier = 0.01f;
+        float pressureMultiplier = 1.0f;
 
         // x,y are coords, v are velocities
         std::vector<float> x;

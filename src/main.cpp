@@ -8,6 +8,7 @@ using namespace std;
 int main() {
     // Our state
     // Delta Time setup
+
     static double limitFPS = 1.0 / 60.0;
     double lastTime = glfwGetTime();
     double nowTime = 0;

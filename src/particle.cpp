@@ -1,4 +1,5 @@
 #include "particle.h"
+#include "CollisionGrid.h"
 #include "ext/vector_float2.hpp"
 #include <cmath>
 #include <cstdlib>
@@ -176,6 +177,8 @@ void ParticleData::Update(const double deltaTime) {
     if (!start)
         return;
 #endif
+    CollisionGrid newCollisionGridTest(1, particleCount);
+    newCollisionGridTest.create(x, y);
 
     for (int i = 0; i < particleCount; i++) {
         // Note we need to turn up smoothing radius with a smaller amount of
@@ -211,6 +214,18 @@ void ParticleData::Update(const double deltaTime) {
         x[i] += vX[i] * (float)deltaTime;
         y[i] += vY[i] * (float)deltaTime;
         ResolveCollisions(i);
+    }
+
+    for (int i = 0; i < particleCount; i++) {
+        newCollisionGridTest.query(predictedX[i], predictedY[i],
+                                   smoothingRadius);
+
+        if (i == 5) {
+            for (int k = 0; k < newCollisionGridTest.querySize; k++) {
+                cout << newCollisionGridTest.querryIds[k] << ", ";
+            }
+        }
+
     }
 
 #ifdef debug
