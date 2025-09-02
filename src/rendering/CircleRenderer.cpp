@@ -99,7 +99,6 @@ void Circle_Renderer_Instance::initialize(const float initialScale,
                                               "src/shaders/standardFrag.frag");
     translationVecUniformLocation =
         glGetUniformLocation(shaderProgram, "translationVec");
-
 }
 
 void Circle_Renderer_Instance::Draw(float translationX[], float translationY[],
@@ -130,10 +129,37 @@ void Circle_Renderer_Instance::Draw(std::vector<float> &translationX,
     glClear(GL_COLOR_BUFFER_BIT);
     glBindVertexArray(VAO);
     glUseProgram(shaderProgram);
+    GLuint colorVecLocation = glGetUniformLocation(shaderProgram, "colorVec");
 
     for (int i = 0; i < translationX.size(); i++) {
         glUniform4f(translationVecUniformLocation, translationX[i],
                     translationY[i], 0.0f, 0.0f);
+        glUniform4f(colorVecLocation, 0.0f, 1.0f, 1.0f, 1.0f);
+        // How many indices in our array we will iterate over vertice count
+        // * 3
+        //  20 vertices, 3 vertices per triangle, we don't need the last
+        //  triangle
+        glDrawElements(GL_TRIANGLES, (verticeCount * 3) - 3, GL_UNSIGNED_SHORT,
+                       0);
+    }
+
+    glBindVertexArray(0);
+    glUseProgram(0);
+}
+
+void Circle_Renderer_Instance::DrawWithColor(std::vector<float> &translationX,
+                                             std::vector<float> &translationY,
+                                             std::vector<glm::vec3> &color) {
+    glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+    glClear(GL_COLOR_BUFFER_BIT);
+    glBindVertexArray(VAO);
+    glUseProgram(shaderProgram);
+    GLuint colorVecLocation = glGetUniformLocation(shaderProgram, "colorVec");
+
+    for (int i = 0; i < translationX.size(); i++) {
+        glUniform4f(translationVecUniformLocation, translationX[i],
+                    translationY[i], 0.0f, 0.0f);
+        glUniform4f(colorVecLocation, color[i].x, color[i].y, color[i].z, 1.0f);
         // How many indices in our array we will iterate over vertice count
         // * 3
         //  20 vertices, 3 vertices per triangle, we don't need the last

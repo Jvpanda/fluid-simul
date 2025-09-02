@@ -1,0 +1,7 @@
+[
+  {
+    "directory": "C:/Users/jvpan/Desktop/GraphicsEngine/",
+    "command": "clang++ -I include/glad/include -I external/imgui-docking -I external/glfw-3.4/include -I include/glm src/main.cpp",
+    "file": "src/main.cpp"
+  }
+]

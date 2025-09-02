@@ -1,7 +1,9 @@
 #pragma once
+#include "CollisionGrid.h"
 #include "rendering/CircleRenderer.h"
-#include <vector>
 #include <vec2.hpp>
+#include <vec3.hpp>
+#include <vector>
 
 class ParticleData {
     public:
@@ -18,10 +20,11 @@ class ParticleData {
         float gravity = -1.0f;
         float collisionDampening = 0.1f;
         const float mass = 1.0f;
+        const float restDensity = 50.0f;
         float smoothingRadius = 0.04f;
 
         float targetDensity = 1.0f;
-        float pressureMultiplier = 1.0f;
+        float pressureMultiplier = 0.6f;
 
         // x,y are coords, v are velocities
         std::vector<float> x;
@@ -33,6 +36,8 @@ class ParticleData {
 
         std::vector<float> predictedX;
         std::vector<float> predictedY;
+
+        std::vector<glm::vec3> colors;
 
         void InitializeParticleData();
         void CreateParticleSpacing();
@@ -46,8 +51,15 @@ class ParticleData {
                                       const float densityB);
         glm::vec2 CalculatePressureForce(const int index);
 
+        glm::vec2
+        CalculatePressureForceWithSpatialHash(const int index,
+                                              CollisionGrid collisionGrid);
+
         void ResolveCollisions(const int index);
         void Update(const double deltaTime);
+
+        float CalculateDensityWithSpatialHash(const int index,
+                                              CollisionGrid collisionGrid);
 
     private:
         Circle_Renderer_Instance circleRenderer;
@@ -96,7 +108,7 @@ class ParticleData {
     actually
     size 0.2 res 18
     -1 grav
-    1
+    0.6
     0.04
     1 is the most fluid like
 

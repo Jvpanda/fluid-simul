@@ -1,7 +1,8 @@
+#include "particle.h"
 #include "rendering/CircleRenderer.h"
 #include "rendering/ImGuiWindows.h"
 #include "rendering/mainSetup.h"
-#include "particle.h"
+#include <iostream>
 using namespace std;
 
 // Main code
@@ -30,7 +31,6 @@ int main() {
         nowTime = glfwGetTime();
         deltaTime = (nowTime - lastTime);
         lastTime = nowTime;
-
 
         particles.Update(deltaTime);
 

@@ -5,18 +5,18 @@ using namespace std;
 
 CollisionGrid::CollisionGrid(float smoothingRadius, int tableSizeArg)
     : spacing(smoothingRadius), tableSize(tableSizeArg), querySize(0) {
-    querryIds.resize(tableSizeArg, 0);
+    querryIds.assign(tableSizeArg, 0);
 }
 
 int CollisionGrid::intCoordinate(float coordinate) {
     // Calculate int coordinates from regular coordinate
-    return (int)(coordinate / spacing * 100);
+    return (int)((coordinate / spacing) * 100);
 }
 
 int CollisionGrid::hashArrayCoordinates(int x, int y) {
 
     // Calculate hash Coordinates from integers
-    unsigned int hash = (unsigned int)x * 15823 + (unsigned int)y * 9737333;
+    unsigned int hash = (x * 92837111) ^ (y * 9737333);
 
     // Returns a position in the table based on the table size
     return hash % tableSize;
@@ -73,19 +73,18 @@ void CollisionGrid::create(vector<float> &xArr, vector<float> &yArr) {
 }
 
 void CollisionGrid::query(const float &xCoord, const float &yCoord,
-                          float radius) {
+                          float maxRadius) {
     querySize = 0;
-    int xBase = intCoordinate(xCoord);
-    int yBase = intCoordinate(yCoord);
-    int x0 = intCoordinate(xCoord - radius);
-    int y0 = intCoordinate(yCoord - radius);
-    int x1 = intCoordinate(xCoord + radius);
-    int y1 = intCoordinate(yCoord + radius);
+    int x0 = intCoordinate(xCoord - maxRadius);
+    int y0 = intCoordinate(yCoord - maxRadius);
+    int x1 = intCoordinate(xCoord + maxRadius);
+    int y1 = intCoordinate(yCoord + maxRadius);
     // cout << "Base: " << xBase << " " << yBase << " | Sub: " << x0 << " " << y0
-    //      << " | Add: " << x1 << " " << y1 << endl;
+         // << " | Add: " << x1 << " " << y1 << endl;
+    // cout << "\n\n\n";
 
     for (int xi = x0; xi <= x1; xi++) {
-        for (int yi = x0; yi <= x1; yi++) {
+        for (int yi = y0; yi <= y1; yi++) {
             int hashCoord = hashArrayCoordinates(xi, yi);
             int start = cellStart[hashCoord];
             int end = cellStart[hashCoord + 1];
