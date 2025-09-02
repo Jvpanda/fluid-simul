@@ -23,7 +23,7 @@ class ParticleData {
         const float restDensity = 50.0f;
         float smoothingRadius = 0.04f;
 
-        float targetDensity = 1.0f;
+        float targetDensity = 50.0f;
         float pressureMultiplier = 0.6f;
 
         // x,y are coords, v are velocities

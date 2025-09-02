@@ -236,6 +236,7 @@ void ParticleData::Update(const double deltaTime) {
 
     CollisionGrid newCollisionGridTest(10.0f, particleCount);
 
+    //Create predicted look ahead
     for (int i = 0; i < particleCount; i++) {
         // Note we need to turn up smoothing radius with a smaller amount of
         // particles in order for density to never be 0
@@ -247,6 +248,7 @@ void ParticleData::Update(const double deltaTime) {
 
     newCollisionGridTest.create(predictedX, predictedY);
 
+    //Calculate Densities
     for (int i = 0; i < particleCount; i++) {
         // densities[i] = CalculateDensity(i);
         densities[i] = CalculateDensityWithSpatialHash(i,
@@ -265,6 +267,7 @@ void ParticleData::Update(const double deltaTime) {
         // cout << densities[i] << " ";
     }
 
+    //calculate and apply pressure force
     for (int i = 0; i < particleCount; i++) {
         // glm::vec2 pressureForce = CalculatePressureForce(i);
         glm::vec2 pressureForce = CalculatePressureForceWithSpatialHash(i, newCollisionGridTest);
@@ -274,32 +277,15 @@ void ParticleData::Update(const double deltaTime) {
 
         pressureAcceleration = pressureForce.y / densities[i];
         vY[i] += pressureAcceleration * (float)deltaTime;
-
-        /*
-        if (i == 0) {
-            cout << "Density: " << densities[i] << ", PressureForce: ("
-                 << pressureForce.x << ", " << pressureForce.y << ")" << endl;
-        }
-        */
     }
 
+    //Apply new velocities
     for (int i = 0; i < particleCount; i++) {
         x[i] += vX[i] * (float)deltaTime;
         y[i] += vY[i] * (float)deltaTime;
         ResolveCollisions(i);
     }
 
-
-    // int i = 10;
-    // if (i == 10) {
-    //     newCollisionGridTest.query(predictedX[i], predictedY[i], smoothingRadius*2.0f);
-    //     for (int j = 0; j < newCollisionGridTest.querySize; j++) {
-    //         colors[newCollisionGridTest.querryIds[j]].x = 0.0f;
-    //     }
-    //     colors[i].x = 0.0f;
-    //     colors[i].y = 0.0f;
-    // }
-    //
 
 #ifdef debug
     if (frameByFrame)
