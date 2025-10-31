@@ -37,7 +37,7 @@ GLFWwindow *glfwGladSetup() {
 
     // Create window with graphics context
     GLFWwindow *window =
-        glfwCreateWindow(1500, 1500, "My window", nullptr, nullptr);
+        glfwCreateWindow(1000, 1000, "My window", nullptr, nullptr);
     if (window == nullptr)
         exit(2);
     glfwMakeContextCurrent(window);
