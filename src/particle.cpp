@@ -97,18 +97,6 @@ float ParticleData::smoothingKernelDerivative(const float smoothRadius,
     return (distance - smoothRadius) * scale;
 }
 
-float ParticleData::CalculateDensity(const int index) {
-    float density = 0;
-
-    for (int i = 0; i < particleCount; i++) {
-        float dst = hypot(predictedX[index] - predictedX[i],
-                          predictedY[index] - predictedY[i]);
-        float influence = smoothingKernel(smoothingRadius, dst);
-        density += mass * influence;
-    }
-    return density;
-}
-
 float ParticleData::CalculateDensityWithSpatialHash(
     const int index, CollisionGrid collisionGrid) {
     float density = 0;
@@ -140,47 +128,6 @@ float ParticleData::CalculateSharedPressure(const float densityA,
     return (pressureA + pressureB) / 2;
 }
 
-glm::vec2 ParticleData::CalculatePressureForce(const int index) {
-    // In general properties can be calculated with a similar algorithm
-    glm::vec2 pressureForce(0.0f, 0.0f);
-    for (int i = 0; i < particleCount; i++) {
-        if (i == index)
-            continue;
-
-        float dist = hypot(predictedX[i] - predictedX[index],
-                           predictedY[i] - predictedY[index]);
-        float dirX;
-        float dirY;
-
-        if (dist <= 0) {
-            float random = ((float)(rand() % 2000)) / 1000.0f - 1.0f;
-            dirX = random;
-            random = ((float)(rand() % 2000)) / 1000.0f - 1.0f;
-            dirY = random;
-        } else {
-            dirX = (predictedX[i] - predictedX[index]) / dist;
-            dirY = (predictedY[i] - predictedY[index]) / dist;
-        }
-
-        float slope = smoothingKernelDerivative(smoothingRadius, dist);
-        float density = densities[i];
-        float sharedPressure =
-            CalculateSharedPressure(density, densities[index]);
-        pressureForce.x += sharedPressure * dirX * slope * mass / density;
-        pressureForce.y += sharedPressure * dirY * slope * mass / density;
-
-        /*cout << "DirX: " << dirX << " DirY: " << dirY << " Dist: " << dist
-             << endl
-             << "PX: " << pressureForce.x << " PY: " << pressureForce.y << endl
-             << "slope: " << slope << " Density: " << density
-             << " sharedPressure: " << sharedPressure << endl
-             << "Mass: " << mass << " vX: " << vX[i] << endl
-             << endl;
-             */
-    }
-    return pressureForce;
-}
-
 glm::vec2 ParticleData::CalculatePressureForceWithSpatialHash(const int index, CollisionGrid collisionGrid) {
     // In general properties can be calculated with a similar algorithm
     glm::vec2 pressureForce(0.0f, 0.0f);
@@ -210,15 +157,6 @@ glm::vec2 ParticleData::CalculatePressureForceWithSpatialHash(const int index, C
             CalculateSharedPressure(density, densities[index]);
         pressureForce.x += sharedPressure * dirX * slope * mass / density;
         pressureForce.y += sharedPressure * dirY * slope * mass / density;
-
-        /*cout << "DirX: " << dirX << " DirY: " << dirY << " Dist: " << dist
-             << endl
-             << "PX: " << pressureForce.x << " PY: " << pressureForce.y << endl
-             << "slope: " << slope << " Density: " << density
-             << " sharedPressure: " << sharedPressure << endl
-             << "Mass: " << mass << " vX: " << vX[i] << endl
-             << endl;
-             */
 
     }
     return pressureForce;
@@ -252,7 +190,7 @@ void ParticleData::Update(const double deltaTime) {
     for (int i = 0; i < particleCount; i++) {
         // densities[i] = CalculateDensity(i);
         densities[i] = CalculateDensityWithSpatialHash(i,
-        newCollisionGridTest);
+        newCollisionGridTest) * 100;
 
         if (i == 1) {
             newCollisionGridTest.query(x[i], y[i],
@@ -272,10 +210,10 @@ void ParticleData::Update(const double deltaTime) {
         // glm::vec2 pressureForce = CalculatePressureForce(i);
         glm::vec2 pressureForce = CalculatePressureForceWithSpatialHash(i, newCollisionGridTest);
 
-        float pressureAcceleration = pressureForce.x / densities[i];
+        float pressureAcceleration = pressureForce.x * 100 / densities[i];
         vX[i] += pressureAcceleration * (float)deltaTime;
 
-        pressureAcceleration = pressureForce.y / densities[i];
+        pressureAcceleration = pressureForce.y * 100 / densities[i];
         vY[i] += pressureAcceleration * (float)deltaTime;
     }
 
