@@ -1,4 +1,4 @@
-#include "particle.h"
+#include <particle.h>
 #include "CollisionGrid.h"
 #include "ext/vector_float2.hpp"
 #include <cmath>
