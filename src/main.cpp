@@ -1,8 +1,6 @@
 #include "particle.h"
-#include "rendering/CircleRenderer.h"
-#include "rendering/ImGuiWindows.h"
-#include "rendering/mainSetup.h"
-#include <iostream>
+#include <ImGuiWindows.h>
+#include <mainSetup.h>
 using namespace std;
 
 // Main code
