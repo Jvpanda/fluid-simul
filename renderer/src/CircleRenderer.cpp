@@ -96,12 +96,12 @@ void Circle_Renderer_Instance::initialize(const float initialScale,
     initVAO(VBO, IBO);
 
     std::string cfp = __FILE__;
-    for(int i = 0;i < 18; i++){
+    for (int i = 0; i < 18; i++) {
         cfp.pop_back();
     }
 
-    shaderProgram = Shader::InitializeProgram(cfp + "shaders/fluidVert.vert",
-                                              cfp + "shaders/standardFrag.frag");
+    shaderProgram = Shader::InitializeProgram(
+        cfp + "shaders/fluidVert.vert", cfp + "shaders/standardFrag.frag");
     translationVecUniformLocation =
         glGetUniformLocation(shaderProgram, "translationVec");
 }

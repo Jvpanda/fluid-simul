@@ -10,13 +10,13 @@ CollisionGrid::CollisionGrid(float smoothingRadius, int tableSizeArg)
 
 int CollisionGrid::intCoordinate(float coordinate) {
     // Calculate int coordinates from regular coordinate
-    return (int)((coordinate / spacing) * 100);
+    return (int)((coordinate / spacing) );
 }
 
 int CollisionGrid::hashArrayCoordinates(int x, int y) {
 
     // Calculate hash Coordinates from integers
-    unsigned int hash = (x * 92837111) ^ (y * 9737333);
+    unsigned long long hash = (x * 92837111) ^ (y * 689287499);
 
     // Returns a position in the table based on the table size
     return hash % tableSize;

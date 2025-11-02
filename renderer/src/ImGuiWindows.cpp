@@ -86,23 +86,23 @@ void MyImGui::mainWindow(bool *p_open) {
     }
 
 
-    if (ImGui::CollapsingHeader("Visual Particle Attributes")) {
-        ImGui::SeparatorText("These must be used with the reset button");
-        ImGui::InputInt("Particle Count", &particle.particleCount);
-        ImGui::DragInt("Resolution", &particle.circleResolution, 1, 4, 100);
-        ImGui::DragFloat("Size", &particle.circleSize, 0.001f, 0.001f, 0.1f);
-        ImGui::InputFloat("Spacing", &particle.particleSpacingMultiplier, 0.1f, 0.5f);
-    }
-
-    ImGui::Spacing();
-    ImGui::Checkbox("Advance Simulation", &particle.start);
-    ImGui::Checkbox("Frame By Frame", &particle.frameByFrame);
-
-    if (ImGui::Button("Reset")) {
-        particle.InitializeParticleData();
-    }
-
-
+    // if (ImGui::CollapsingHeader("Visual Particle Attributes")) {
+    //     ImGui::SeparatorText("These must be used with the reset button");
+    //     ImGui::InputInt("Particle Count", &particle.particleCount);
+    //     ImGui::DragInt("Resolution", &particle.circleResolution, 1, 4, 100);
+    //     ImGui::DragFloat("Size", &particle.circleSize, 0.001f, 0.001f, 0.1f);
+    //     ImGui::InputFloat("Spacing", &particle.particleSpacingMultiplier, 0.1f, 0.5f);
+    // }
+    //
+    // ImGui::Spacing();
+    // ImGui::Checkbox("Advance Simulation", &particle.start);
+    // ImGui::Checkbox("Frame By Frame", &particle.frameByFrame);
+    //
+    // if (ImGui::Button("Reset")) {
+    //     particle.InitializeParticleVectors();
+    // }
+    //
+    //
     ImGui::Spacing();
     ImGui::InputFloat("Gravity", &particle.gravity,
                        1.0f, 2.0f);

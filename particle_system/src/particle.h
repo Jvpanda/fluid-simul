@@ -1,6 +1,4 @@
 #pragma once
-#include "CollisionGrid.h"
-#include <CircleRenderer.h>
 #include <vec2.hpp>
 #include <vec3.hpp>
 #include <vector>
@@ -8,14 +6,9 @@
 class ParticleData {
     public:
         ParticleData();
+        ParticleData(const int particleCount, float circleSize,
+                     float particleSpacingMultiplier);
         ~ParticleData();
-
-        bool start = false;
-        bool frameByFrame = false;
-        int particleCount = 400;
-        float circleSize = 0.02f;
-        int circleResolution = 10;
-        float particleSpacingMultiplier = 1.0f;
 
         float gravity = -1.0f;
         float collisionDampening = 0.1f;
@@ -37,32 +30,13 @@ class ParticleData {
         std::vector<float> predictedX;
         std::vector<float> predictedY;
 
-        std::vector<glm::vec3> colors;
-
-        void InitializeParticleData();
-        void CreateParticleSpacing();
-        void CreateRandomParticleSpacing();
-
-        float smoothingKernel(const float radius, const float dst);
-        float smoothingKernelDerivative(const float radius, const float dst);
-        float CalculateDensity(const int index);
-        float ConvertDensityToPressure(const float density);
-        float CalculateSharedPressure(const float densityA,
-                                      const float densityB);
-        glm::vec2 CalculatePressureForce(const int index);
-
-        glm::vec2
-        CalculatePressureForceWithSpatialHash(const int index,
-                                              CollisionGrid collisionGrid);
-
-        void ResolveCollisions(const int index);
-        void Update(const double deltaTime);
-
-        float CalculateDensityWithSpatialHash(const int index,
-                                              CollisionGrid collisionGrid);
+        void InitializeParticleVectors(const int particleCount);
+        void CreateUniformParticleSpacing(const float circleSize,
+                                          const float particleSpacingMultiplier,
+                                          const int particleCount);
+        void CreateRandomParticleSpacing(const int particleCount);
 
     private:
-        Circle_Renderer_Instance circleRenderer;
 };
 
 /*

@@ -7,7 +7,6 @@ class Circle_Renderer_Instance {
     public:
         Circle_Renderer_Instance();
         Circle_Renderer_Instance(const float initialScale, int resolution);
-
         ~Circle_Renderer_Instance();
 
         void initialize(const float initialScale, int verticeC);

@@ -1,4 +1,4 @@
-#include <particle.h>
+#include <ParticleScene.h>
 #include <ImGuiWindows.h>
 #include <mainSetup.h>
 using namespace std;
@@ -18,21 +18,23 @@ int main() {
     ImGuiSetup(window);
 
     // Main stuff
-    ParticleData particles;
-    particles.InitializeParticleData();
+    // ParticleData particles;
 
-    MyImGui mygui(particles);
+    // MyImGui mygui(particles);
+
+    ParticleScene particleScene1;
 
     // Main loop
+
     while (!glfwWindowShouldClose(window)) {
 
         nowTime = glfwGetTime();
         deltaTime = (nowTime - lastTime);
         lastTime = nowTime;
 
-        particles.Update(deltaTime);
+        particleScene1.Update(deltaTime);
 
-        mygui.RenderAndDraw();
+        // mygui.RenderAndDraw();
 
         glfwPollEvents();
         if (glfwGetWindowAttrib(window, GLFW_ICONIFIED) != 0) {
