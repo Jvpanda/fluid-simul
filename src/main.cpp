@@ -20,9 +20,9 @@ int main() {
     // Main stuff
     // ParticleData particles;
 
-    // MyImGui mygui(particles);
 
     ParticleScene particleScene1;
+    MyImGui mygui(particleScene1);
 
     // Main loop
 
@@ -34,7 +34,7 @@ int main() {
 
         particleScene1.Update(deltaTime);
 
-        // mygui.RenderAndDraw();
+        mygui.RenderAndDraw();
 
         glfwPollEvents();
         if (glfwGetWindowAttrib(window, GLFW_ICONIFIED) != 0) {

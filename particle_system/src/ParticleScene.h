@@ -1,8 +1,11 @@
-#include <CollisionGrid.h>
+#ifndef PARTICLE_SCENE_H
+#define PARTICLE_SCENE_H
+
 #include <CircleRenderer.h>
+#include <CollisionGrid.h>
 #include <particle.h>
 
-class ParticleScene{
+class ParticleScene {
     public:
         ParticleScene();
         ~ParticleScene();
@@ -17,12 +20,12 @@ class ParticleScene{
         bool frameByFrame = false;
 
         void Update(const double deltaTime);
+        ParticleData particles;
 
     private:
         std::vector<glm::vec3> colors;
         // CollisionGrid collisionGrid;
-        ParticleData particles;
         Circle_Renderer_Instance circleRenderer;
-
 };
 
+#endif

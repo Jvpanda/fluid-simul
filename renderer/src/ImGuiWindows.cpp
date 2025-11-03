@@ -7,7 +7,7 @@
 #include <imgui_impl_opengl3.h>
 #define IM_MIN(A, B) (((A) < (B)) ? (A) : (B))
 
-MyImGui::MyImGui(ParticleData &party) : particle(party) {
+MyImGui::MyImGui(ParticleScene &pScene) : particleScene(pScene) {
 }
 
 MyImGui::~MyImGui() {};
@@ -85,35 +85,39 @@ void MyImGui::mainWindow(bool *p_open) {
         ImGui::ShowDemoWindow(&show_demo_window);
     }
 
+    if (ImGui::CollapsingHeader("Visual Particle Attributes")) {
+        ImGui::SeparatorText("These must be used with the reset button");
+        ImGui::InputInt("Particle Count", &particleScene.particleCount);
+        ImGui::DragInt("Resolution", &particleScene.circleResolution, 1, 4,
+                       100);
+        ImGui::DragFloat("Size", &particleScene.circleSize, 0.001f, 0.001f,
+                         0.1f);
+        ImGui::InputFloat("Spacing", &particleScene.particleSpacingMultiplier,
+                          0.1f, 0.5f);
+    }
 
-    // if (ImGui::CollapsingHeader("Visual Particle Attributes")) {
-    //     ImGui::SeparatorText("These must be used with the reset button");
-    //     ImGui::InputInt("Particle Count", &particle.particleCount);
-    //     ImGui::DragInt("Resolution", &particle.circleResolution, 1, 4, 100);
-    //     ImGui::DragFloat("Size", &particle.circleSize, 0.001f, 0.001f, 0.1f);
-    //     ImGui::InputFloat("Spacing", &particle.particleSpacingMultiplier, 0.1f, 0.5f);
-    // }
-    //
-    // ImGui::Spacing();
-    // ImGui::Checkbox("Advance Simulation", &particle.start);
-    // ImGui::Checkbox("Frame By Frame", &particle.frameByFrame);
-    //
-    // if (ImGui::Button("Reset")) {
-    //     particle.InitializeParticleVectors();
-    // }
-    //
-    //
     ImGui::Spacing();
-    ImGui::InputFloat("Gravity", &particle.gravity,
-                       1.0f, 2.0f);
-    ImGui::SliderFloat("Collision Dampening", &particle.collisionDampening,
-                       0.0f, 2.0f);
-    ImGui::InputFloat("Pressure Multiplier", &particle.pressureMultiplier,
-                       1.0f, 2.0f);
-    ImGui::InputFloat("Smoothing Radius", &particle.smoothingRadius,
-                       0.01f, 0.1f);
-    ImGui::InputFloat("Target Density", &particle.targetDensity,
-                       1.0f, 10.0f);
+    ImGui::Checkbox("Advance Simulation", &particleScene.start);
+    ImGui::Checkbox("Frame By Frame", &particleScene.frameByFrame);
+
+    if (ImGui::Button("Reset")) {
+        particleScene.particles.InitializeParticleVectors(
+            particleScene.particleCount);
+        particleScene.particles.CreateUniformParticleSpacing(
+            particleScene.circleSize, particleScene.particleSpacingMultiplier,
+            particleScene.particleCount);
+    }
+
+    ImGui::Spacing();
+    ImGui::InputFloat("Gravity", &particleScene.particles.gravity, 1.0f, 2.0f);
+    ImGui::SliderFloat("Collision Dampening",
+                       &particleScene.particles.collisionDampening, 0.0f, 2.0f);
+    ImGui::InputFloat("Pressure Multiplier",
+                      &particleScene.particles.pressureMultiplier, 1.0f, 2.0f);
+    ImGui::InputFloat("Smoothing Radius",
+                      &particleScene.particles.smoothingRadius, 0.01f, 0.1f);
+    ImGui::InputFloat("Target Density", &particleScene.particles.targetDensity,
+                      1.0f, 10.0f);
     ImGui::End();
 }
 

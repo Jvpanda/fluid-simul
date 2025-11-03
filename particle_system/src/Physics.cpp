@@ -100,14 +100,14 @@ glm::vec2 Physics::CalculatePressureForceWithSpatialHash(
         pressureForce.x += sharedPressure * dirX * slope * pData.mass / density;
         pressureForce.y += sharedPressure * dirY * slope * pData.mass / density;
     }
-    if (index == 1) {
-        cout << pressureForce.x << " " << pressureForce.y << endl;
-    }
+    // if (index == 1) {
+    //     cout << pressureForce.x << " " << pressureForce.y << endl;
+    // }
     return pressureForce;
 }
 
 /* Other Physics Functions */
-void Physics::ResolveBoundsCollisions(const int index,ParticleData &pData) {
+void Physics::ResolveBoundsCollisions(const int index, ParticleData &pData) {
     // Might need to use predicted values later
     if (abs(pData.y[index]) > 1.0f) {
         pData.y[index] = copysign(1.0f, pData.y[index]);
@@ -118,6 +118,3 @@ void Physics::ResolveBoundsCollisions(const int index,ParticleData &pData) {
         pData.vX[index] = -pData.vX[index] * pData.collisionDampening;
     }
 }
-
-
-

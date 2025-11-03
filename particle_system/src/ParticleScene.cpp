@@ -2,12 +2,13 @@
 #include "CircleRenderer.h"
 #include "CollisionGrid.h"
 #include "Physics.h"
+#define debug
 
 ParticleScene::ParticleScene()
-    : particleCount(400), circleSize(0.02f), circleResolution(10){
+    : particleCount(500), circleSize(0.01f), circleResolution(8){
     circleRenderer.initialize(circleSize, circleResolution);
     particles.InitializeParticleVectors(particleCount);
-    particles.CreateRandomParticleSpacing(particleCount);
+    particles.CreateUniformParticleSpacing(circleSize, particleSpacingMultiplier, particleCount);
     // collisionGrid.initialize(CollisionGridSmoothingRadius, particleCount);
     colors.assign(particleCount, glm::vec3(1.0f, 1.0f, 1.0f));
 }
@@ -17,7 +18,8 @@ ParticleScene::~ParticleScene() {
 void ParticleScene::Update(const double deltaTime) {
 
     circleRenderer.DrawWithColor(particles.x, particles.y, colors);
-    CollisionGrid collisionGrid(0.1f,particleCount);
+    colors.assign(particleCount, glm::vec3(1.0f, 1.0f, 1.0f));
+    CollisionGrid collisionGrid(particles.smoothingRadius,particleCount);
 
 #ifdef debug
     if (!start)
@@ -47,7 +49,7 @@ void ParticleScene::Update(const double deltaTime) {
 
         if (i == 1) {
             collisionGrid.query(particles.x[i], particles.y[i],
-                                particles.smoothingRadius / 4.0f);
+                                particles.smoothingRadius);
             for (int j = 0; j < collisionGrid.querySize; j++) {
                 colors[collisionGrid.querryIds[j]].x = 0.0f;
             }
@@ -66,10 +68,10 @@ void ParticleScene::Update(const double deltaTime) {
                                                            particles);
 
         float pressureAcceleration =
-            pressureForce.x * 100 / particles.densities[i];
+            pressureForce.x / particles.densities[i];
         particles.vX[i] += pressureAcceleration * (float)deltaTime;
 
-        pressureAcceleration = pressureForce.y * 100 / particles.densities[i];
+        pressureAcceleration = pressureForce.y / particles.densities[i];
         particles.vY[i] += pressureAcceleration * (float)deltaTime;
     }
 

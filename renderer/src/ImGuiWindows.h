@@ -1,19 +1,21 @@
-#pragma once
-#include <particle.h>
+#ifndef CUSTOM_IMGUI_H
+#define CUSTOM_IMGUI_H
+#include <ParticleScene.h>
 #include <imgui.h>
 
 class MyImGui {
     public:
-        MyImGui(ParticleData &party);
+        MyImGui(ParticleScene &pScene);
         ~MyImGui();
         bool show_main_window = true;
         void mainWindow(bool *p_open);
         void RenderAndDraw();
 
-        ParticleData &particle;
+        ParticleScene &particleScene;
 
 
     private:
         bool show_demo_window = false;
         ImGuiIO &io = ImGui::GetIO();
 };
+#endif

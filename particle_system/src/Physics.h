@@ -1,3 +1,6 @@
+#ifndef PHYSICS_H
+#define PHYSICS_H
+
 #include "particle.h"
 #include "CollisionGrid.h"
 
@@ -21,3 +24,4 @@ CalculatePressureForceWithSpatialHash(const int index,
 void ResolveBoundsCollisions(const int index, ParticleData &ParticleData);
 
 }; // namespace Physics
+#endif

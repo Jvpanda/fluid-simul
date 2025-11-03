@@ -1,4 +1,5 @@
-#pragma once
+#ifndef PARTICLE_DATA_H
+#define PARTICLE_DATA_H
 #include <vec2.hpp>
 #include <vec3.hpp>
 #include <vector>
@@ -13,11 +14,11 @@ class ParticleData {
         float gravity = -1.0f;
         float collisionDampening = 0.1f;
         const float mass = 1.0f;
-        const float restDensity = 50.0f;
-        float smoothingRadius = 0.04f;
+        const float restDensity = 1.0f;
+        float smoothingRadius = 0.02f;
 
-        float targetDensity = 50.0f;
-        float pressureMultiplier = 0.6f;
+        float targetDensity = 1.0f;
+        float pressureMultiplier = 1.0f;
 
         // x,y are coords, v are velocities
         std::vector<float> x;
@@ -38,6 +39,7 @@ class ParticleData {
 
     private:
 };
+#endif
 
 /*
     -9

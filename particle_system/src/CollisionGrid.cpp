@@ -16,7 +16,7 @@ int CollisionGrid::intCoordinate(float coordinate) {
 int CollisionGrid::hashArrayCoordinates(int x, int y) {
 
     // Calculate hash Coordinates from integers
-    unsigned long long hash = (x * 92837111) ^ (y * 689287499);
+    unsigned int hash = (x * 92837111) ^ (y * 689287499);
 
     // Returns a position in the table based on the table size
     return hash % tableSize;
