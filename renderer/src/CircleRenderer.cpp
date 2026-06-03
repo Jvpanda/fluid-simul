@@ -1,5 +1,6 @@
 #include "CircleRenderer.h"
 #include "shader.h"
+#include <cmath>
 #include <iostream>
 
 Circle_Renderer_Instance::Circle_Renderer_Instance(const float initialScale,

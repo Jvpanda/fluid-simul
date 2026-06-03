@@ -5,10 +5,11 @@
 #define debug
 
 ParticleScene::ParticleScene()
-    : particleCount(500), circleSize(0.01f), circleResolution(8){
+    : particleCount(500), circleSize(0.01f), circleResolution(8) {
     circleRenderer.initialize(circleSize, circleResolution);
     particles.InitializeParticleVectors(particleCount);
-    particles.CreateUniformParticleSpacing(circleSize, particleSpacingMultiplier, particleCount);
+    particles.CreateUniformParticleSpacing(
+        circleSize, particleSpacingMultiplier, particleCount);
     // collisionGrid.initialize(CollisionGridSmoothingRadius, particleCount);
     colors.assign(particleCount, glm::vec3(1.0f, 1.0f, 1.0f));
 }
@@ -19,7 +20,7 @@ void ParticleScene::Update(const double deltaTime) {
 
     circleRenderer.DrawWithColor(particles.x, particles.y, colors);
     colors.assign(particleCount, glm::vec3(1.0f, 1.0f, 1.0f));
-    CollisionGrid collisionGrid(particles.smoothingRadius,particleCount);
+    CollisionGrid collisionGrid(particles.smoothingRadius, particleCount);
 
 #ifdef debug
     if (!start)
@@ -34,6 +35,7 @@ void ParticleScene::Update(const double deltaTime) {
         particles.vY[i] += particles.gravity * (float)deltaTime;
         particles.predictedX[i] =
             particles.x[i] + particles.vX[i] * (1.0f / 120.0f);
+
         particles.predictedY[i] =
             particles.y[i] + particles.vY[i] * (1.0f / 120.0f);
     }
@@ -67,8 +69,7 @@ void ParticleScene::Update(const double deltaTime) {
             Physics::CalculatePressureForceWithSpatialHash(i, collisionGrid,
                                                            particles);
 
-        float pressureAcceleration =
-            pressureForce.x / particles.densities[i];
+        float pressureAcceleration = pressureForce.x / particles.densities[i];
         particles.vX[i] += pressureAcceleration * (float)deltaTime;
 
         pressureAcceleration = pressureForce.y / particles.densities[i];
